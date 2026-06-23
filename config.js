@@ -37,6 +37,42 @@ export const MODEL = "gemini-3.1-flash-live-preview";
 // Kore, Fenrir, Leda, Orus, Zephyr, ...). Listen to them in AI Studio.
 export const VOICE = "Aoede";
 
+// Full prebuilt voice roster — populates the in-page dropdown. VOICE above is
+// the default selection. The dropdown only applies on (re)connect: the Live API
+// fixes the voice at session setup, so switching takes effect on the next Start.
+export const VOICES = [
+  "Aoede",
+  "Puck",
+  "Charon",
+  "Kore",
+  "Fenrir",
+  "Leda",
+  "Orus",
+  "Zephyr",
+  "Callirrhoe",
+  "Autonoe",
+  "Enceladus",
+  "Iapetus",
+  "Umbriel",
+  "Algieba",
+  "Despina",
+  "Erinome",
+  "Algenib",
+  "Rasalgethi",
+  "Laomedeia",
+  "Achernar",
+  "Alnilam",
+  "Schedar",
+  "Gacrux",
+  "Pulcherrima",
+  "Achird",
+  "Zubenelgenubi",
+  "Vindemiatrix",
+  "Sadachbia",
+  "Sadaltager",
+  "Sulafat",
+];
+
 // ---------------------------------------------------------------------------
 // VIDEO CADENCE
 // ---------------------------------------------------------------------------
