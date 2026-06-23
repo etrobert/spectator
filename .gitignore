@@ -1,0 +1,5 @@
+# API key — never committed. Read at runtime from this file or prompted in-page.
+apikey.txt
+
+# Editor / OS noise
+.DS_Store
