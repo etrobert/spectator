@@ -136,6 +136,34 @@ main {
   font-size: 0.8rem;
 }
 
+.voice-row {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.voice-row label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+#voice {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+}
+#voice:disabled {
+  opacity: 0.5;
+}
+
 .controls {
   margin-top: 0.9rem;
   display: flex;

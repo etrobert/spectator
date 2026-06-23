@@ -43,6 +43,8 @@ cases. External-speaker echo is a known risk to test before any venue.
 
 ## Tuning
 
-Edit `config.js` and reload. `PERSONA` is the main artistic lever; `VOICE` swaps
-the Gemini prebuilt voice (start `Aoede`); `VIDEO_FPS` trades cost for
-freshness.
+Edit `config.js` and reload. `PERSONA` is the main artistic lever; `VIDEO_FPS`
+trades cost for freshness. The **voice** is an in-page dropdown (defaulting to
+`VOICE` in `config.js`); pick before pressing Start — it's locked while live
+because the Live API fixes the voice at session setup, so changing it means Stop
+→ reselect → Start (which begins a fresh conversation).

@@ -15,6 +15,7 @@ import {
   PERSONA,
   MODEL,
   VOICE,
+  VOICES,
   TOOLS,
   VIDEO_FPS,
   VIDEO_JPEG_QUALITY,
@@ -34,6 +35,7 @@ const els = {
   said: document.getElementById("said"),
   keyRow: document.getElementById("keyRow"),
   keyInput: document.getElementById("keyInput"),
+  voice: document.getElementById("voice"),
 };
 
 // --- runtime state --------------------------------------------------------
@@ -242,9 +244,13 @@ async function start() {
     return;
   }
 
+  // Voice is fixed at session setup, so we read the dropdown here (on connect)
+  // and lock it for the life of the session.
+  const voice = els.voice.value || VOICE;
+
   els.startBtn.disabled = true;
   setStatus("connecting…", "connecting");
-  log(`Connecting to ${MODEL} (voice: ${VOICE})…`);
+  log(`Connecting to ${MODEL} (voice: ${voice})…`);
 
   try {
     // 1) Media: camera + mic. Echo cancellation on — the laptop faces the
@@ -274,7 +280,7 @@ async function start() {
         responseModalities: [Modality.AUDIO],
         systemInstruction: PERSONA,
         speechConfig: {
-          voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } },
+          voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } },
         },
         inputAudioTranscription: {},
         outputAudioTranscription: {},
@@ -316,6 +322,7 @@ async function start() {
     running = true;
     startVideoPump();
     els.stopBtn.disabled = false;
+    els.voice.disabled = true; // locked for the session — Stop to change
     els.keyRow.classList.add("hidden");
   } catch (err) {
     log(`start failed: ${err?.message ?? err}`, "error");
@@ -348,6 +355,7 @@ function teardown() {
 
   els.startBtn.disabled = false;
   els.stopBtn.disabled = true;
+  els.voice.disabled = false;
   setStatus("idle", "idle");
   log("Stopped.");
 }
@@ -355,6 +363,14 @@ function teardown() {
 // --- boot -----------------------------------------------------------------
 els.startBtn.addEventListener("click", start);
 els.stopBtn.addEventListener("click", teardown);
+
+// Populate the voice dropdown, defaulting to config.VOICE.
+for (const name of VOICES) {
+  const opt = document.createElement("option");
+  opt.value = opt.textContent = name;
+  els.voice.appendChild(opt);
+}
+els.voice.value = VOICE;
 const stored = localStorage.getItem("spectator_key");
 if (stored) els.keyInput.value = stored;
 setStatus("idle", "idle");
