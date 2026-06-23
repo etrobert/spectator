@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spectator 0.1</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Spectator <span class="ver">0.1</span></h1>
+      <span id="status" class="status status-idle">idle</span>
+    </header>
+
+    <main>
+      <section class="left">
+        <div class="video-wrap">
+          <video id="preview" autoplay muted playsinline></video>
+          <span class="cam-label">what it sees</span>
+        </div>
+
+        <div id="keyRow" class="key-row">
+          <input
+            id="keyInput"
+            type="password"
+            placeholder="Google AI Studio API key (or add apikey.txt)"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="controls">
+          <button id="startBtn">Start</button>
+          <button id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <div class="transcripts">
+          <div class="t-block">
+            <div class="t-label">heard</div>
+            <div id="heard" class="t-text"></div>
+          </div>
+          <div class="t-block">
+            <div class="t-label">said</div>
+            <div id="said" class="t-text"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="log-label">console</div>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
